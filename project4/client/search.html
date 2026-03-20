@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+     <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // klikkitapahtuma
+            $("#fetch").click(function () {
+
+                // kutsutaan funktiota
+                fetchPhone();
+
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <form id="form" name="form">
+        <div class="form-box">
+            
+        
+        <h1>Hae puhelinnumero</h1>
+
+        <p>Nimi</p>
+        <input id="nimi" type="text" />
+
+        <button id="fetch" type="button"> Hae puhelinnumero</button>
+
+        <p>Puhelin</p>
+        <input id="puhelin" type="text" readonly />
+        
+        <button id="goback" type="button">Etusivulle</button>
+
+        </div>
+
+    </form>
+    <script>
+        
+        // takaisin etusivulle
+        $("#goback").click(function () {
+            window.location.href = "index.html";
+        });
+
+        // funktio puhelinnumeron hakemiselle
+        function fetchPhone() {
+            // otetaan käyttäjän syöttämä nimi
+            let name = $("#nimi").val();
+            let found = false;
+
+            // haetaan data
+            $.getJSON("http://localhost:3000/data", function (data) {
+
+                // etsitään oikea puhelinnumero
+                $.each(data, function (key, val) {
+
+                    if (val.nimi === name) {
+                        $("#puhelin").val(val.puhelin);
+                        found = true;
+                    }
+
+                });
+
+                // jos ei löydy, palautetaan ei löydy
+                if (!found) {
+                    $("#puhelin").val("Ei löydy");
+                }
+
+
+            });
+
+        }
+    </script>
+</body>
+
+</html>

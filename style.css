@@ -1,0 +1,49 @@
+body {
+  background-color: #535f5e;
+  
+}
+
+/* Container */
+.container {
+  background: rgb(199, 196, 197);
+  margin: 20px auto;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  padding: 2rem;
+}
+
+/* Navbar */
+.navbar, .navbar-brand, .nav-link {
+ background-color: rgb(24, 40, 37);
+ font-family:'Segoe UI';
+ color:#f3f5f5;
+}
+
+.nav-link.active {
+  background-color: #535f5e;
+}
+
+.footer {
+ background-color: rgb(24, 40, 37);
+ font-family:'Segoe UI';
+ color:#f3f5f5;
+
+}
+
+.code-container {
+
+background: #3f4242;
+color:#f3f5f5;
+padding: 30px;
+
+}
+
+.dropdown-menu {
+ background-color: #c0c5c5;
+
+}
+
+.dropdown-item.active {
+  background-color: #535f5e;
+  color: #fff;
+}
+ 
